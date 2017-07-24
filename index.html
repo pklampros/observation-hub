@@ -1,0 +1,81 @@
+ <!DOCTYPE html>
+ <html>
+	<head>
+		<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+		<meta content="utf-8" http-equiv="encoding">
+		<title>Observation Hub</title>
+		<link rel="stylesheet" type="text/css" href="external/css/bootstrap.min.css" />
+		<link rel="stylesheet" type="text/css" href="external/css/bootstrap-datepicker.min.css" />
+		<link rel="stylesheet" type="text/css" href="css/index.css" />
+		<script type="text/javascript" src="external/js/dxf-parser.js"></script>
+		<script type="text/javascript" src="external/js/three.js"></script>
+		<script type="text/javascript" src="external/js/jquery-3.1.1.slim.min.js"></script>
+		<script type="text/javascript" src="external/js/bootstrap.min.js"></script>
+		<script type="text/javascript" src="external/js/bootstrap-datepicker.min.js"></script>
+		<script type="text/javascript" src="external/js/FileSaver.min.js"></script>
+		<script type="text/javascript" src="js/datastructure.js"></script>
+		<script type="text/javascript" src="js/index.js"></script>
+	</head>
+	<body>
+	<div>
+		<input type="file" id="fileinput">
+  		<button style="position:absolute; right: 0; top:0" type="button"  data-toggle="modal" data-target="#myModal" onclick="initModal()">
+			Export for observerdroid
+		</button>
+	</div>
+
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="myModalLabel">Observation settings</h4>
+      </div>
+      <div class="modal-body">
+        <form>
+			<div class="form-group" style="float:left; width:48.5%">
+				<label for="startDate">Start date</label>
+				<input data-provide="datepicker" class="form-control" id="startDate" data-date-format="dd/mm/yyyy">
+			</div>
+			<div class="form-group" style="float:right; width:48.5%">
+				<label for="endDate">End date</label>
+				<input data-provide="datepicker" class="form-control" id="endDate" data-date-format="dd/mm/yyyy">
+			</div>
+			<div style="clear:both"></div>
+			
+			<div class="form-group">
+				<span class="button-checkbox">
+					<button type="button" class="btn" style="width:48.5%; margin-left: 51.5%" data-color="success">Include weekends</button>
+					<input type="checkbox" id="incWeekends" class="hidden" />
+				</span>
+			</div>
+			
+			<div class="form-group">
+				<label style="display:block;">Rounds</label>
+				<button type="button" class="btn btn-primary" style="float: left; width:48.5%" onclick="generateDefaultRounds()">Add defaut rounds</button>
+				<button type="button" class="btn btn-primary" style="float: right; width:48.5%" onclick="addRound()">Add round</button>
+				<div style="clear:both"></div><br />
+				<div id="obsRoundsGroup">
+					<input class="form-control" id="obs_round_0" style="float:left; width:68.5%;" oninput="updateRound(0)" value="10:00" />
+					<button type="button" class="btn btn-warning" style="float: right; width:28.5%" onclick="deleteRound(0)">Delete</button>
+				<div>
+			</div>
+			</div>
+			<div style="clear:both"></div>
+			<br />
+			<div class="form-group">
+				<label for="roundDuration">Round duration (minutes)</label>
+				<input class="form-control" id="roundDuration" value="60" />
+			</div>
+		</form>
+	</div>
+    </div>
+	<div class="modal-footer">
+		<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="exportData()">Export</button>
+      </div>
+  </div>
+</div>
+
+	</body>
+</html>
