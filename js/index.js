@@ -538,50 +538,52 @@ function exportData() {
 // ---------------------------------------
 // ---------------------------------------
 function getInsertFlagStatement(vals) {
-	return "INSERT INTO " + Table.ENTITY_FLAGS.name + " (" 
-		+ Column.ENTITY_FLAGS_ID.name 
-        + ", " + Column.ENTITY_FLAGS_DESCRIPTION.name
+	return "INSERT INTO " + Table.ACTIVITY_ENTITY_FLAGS.name + " (" 
+		+ Column.ACTIVITY_ENTITY_FLAGS_ID.name 
+        + ", " + Column.ACTIVITY_ENTITY_FLAGS_DESCRIPTION.name
         + ") VALUES (" + vals + ")";
 }
 function getInsertTypeStatement(vals) {
-	return "INSERT INTO " + Table.ENTITY_TYPES.name + " (" 
-        + Column.ENTITY_TYPES_ID.name 
-        + ", " + Column.ENTITY_TYPES_NAME.name 
-        + ", " + Column.ENTITY_TYPES_RADIUS.name 
+	return "INSERT INTO " + Table.ACTIVITY_ENTITY_TYPES.name + " ("
+        + Column.ACTIVITY_ENTITY_TYPES_ID.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPES_NAME.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPES_SIZE.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPES_IS_DEFAULT_TYPE.name
         + ") VALUES (" + vals + ")";
 }
 function getInsertTypeStateStatement(vals) {
-	return "INSERT INTO " + Table.ENTITY_TYPE_STATES.name + " ("
-        + Column.ENTITY_TYPE_STATES_TYPE_ID.name
-        + ", " + Column.ENTITY_TYPE_STATES_STATE_NAME.name
-        + ", " + Column.ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE.name
-        + ", " + Column.ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE.name
-        + ", " + Column.ENTITY_TYPE_STATES_STATE_ORDER.name
-        + ", " + Column.ENTITY_TYPE_STATES_CAN_INTERACT.name
-        + ", " + Column.ENTITY_TYPE_STATES_COLOR.name
+	return "INSERT INTO " + Table.ACTIVITY_ENTITY_TYPE_STATES.name + " ("
+        + Column.ACTIVITY_ENTITY_TYPE_STATES_TYPE_ID.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_ID.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_STATE_NAME.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_STATE_ORDER.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_CAN_INTERACT.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_COLOR.name
         + ") VALUES (" + vals + ")";
 }
 function insertKnownProperties(db) {
 	db.run(getInsertFlagStatement("0, 'None'"));
 	db.run(getInsertFlagStatement("1, 'On the Phone'"));
-	db.run(getInsertTypeStatement("-3, 'ROUND_IS_EMPTY', 450"));
-	db.run(getInsertTypeStatement("-2, 'COMMENT_ROUND', 450"));
-	db.run(getInsertTypeStatement("-1, 'COMMENT_POINT', 450"));
-	db.run(getInsertTypeStatement("0, 'PERSON', 450"));
-	db.run(getInsertTypeStatement("1, 'SEAT', 450"));
-	db.run(getInsertTypeStatement("2, 'OBJECT', 450"));
-	db.run(getInsertTypeStateStatement("-3, 'DEFAULT', 1, 0, 0, 0, 0"));
-	db.run(getInsertTypeStateStatement("-2, 'DEFAULT', 1, 0, 0, 0, 0"));
-	db.run(getInsertTypeStateStatement("-1, 'SPECIAL', 1, 0, 0, 0, 0"));
-	db.run(getInsertTypeStateStatement("-1, 'EMPTY', 0, 0, 1, 0, 0"));
-	db.run(getInsertTypeStateStatement("0, 'EMPTY', 0, 0, 3, 0, 0"));
-	db.run(getInsertTypeStateStatement("0, 'SEATED', 1, 0, 0, 1, 0"));
-	db.run(getInsertTypeStateStatement("0, 'STANDING', 0, 1, 1, 1, 0"));
-	db.run(getInsertTypeStateStatement("0, 'WALKING', 0, 0, 2, 1, 0"));
-	db.run(getInsertTypeStateStatement("1, 'EMPTY', 1, 0, 0, 0, 0"));
-	db.run(getInsertTypeStateStatement("1, 'SEATED', 0, 1, 1, 1, 0"));
-	db.run(getInsertTypeStateStatement("1, 'LOOKS_OCCUPIED', 0, 0, 2, 0, 0"));
-	db.run(getInsertTypeStateStatement("2, 'DEFAULT', 1, 0, 0, 0, 0"));
+	db.run(getInsertTypeStatement("-3, 'ROUND_IS_EMPTY', 0.450, 0"));
+	db.run(getInsertTypeStatement("-2, 'COMMENT_ROUND', 0.450, 0"));
+	db.run(getInsertTypeStatement("-1, 'COMMENT_POINT', 0.450, 0"));
+	db.run(getInsertTypeStatement("0, 'PERSON', 0.450, 1"));
+	db.run(getInsertTypeStatement("1, 'SEAT', 0.450, 0"));
+	db.run(getInsertTypeStatement("2, 'OBJECT', 0.450, 0"));
+	db.run(getInsertTypeStateStatement("-3, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("-2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("-1, '0', 'SPECIAL', 1, 0, 0, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("-1, '0', 'EMPTY', 0, 0, 1, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("0, '0', 'EMPTY', 0, 0, 3, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("0, '1', 'SEATED', 0, 0, 0, 1, '#FF00FF00'"));
+	db.run(getInsertTypeStateStatement("0, '2', 'STANDING', 1, 1, 1, 1, '#FFFF0000'"));
+	db.run(getInsertTypeStateStatement("0, '3', 'WALKING', 0, 0, 2, 1, '#FF0000FF'"));
+	db.run(getInsertTypeStateStatement("1, '0', 'EMPTY', 0, 0, 0, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("1, '1', 'SEATED', 1, 1, 1, 1, '#FF00FF00'"));
+	db.run(getInsertTypeStateStatement("1, '2', 'LOOKS_OCCUPIED', 0, 0, 2, 0, '#FF00FFFF'"));
+	db.run(getInsertTypeStateStatement("2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
 }
 
 // ---------------------------------------

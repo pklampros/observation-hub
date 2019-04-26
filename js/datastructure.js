@@ -2,25 +2,28 @@
 // This version needs to match to the app's version for things to work
 var DATABASE_VERSION = 1;
 var Column = {
-	SNAPSHOT_ENTITIES_ID: {name: "snapshot_entity_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
-	SNAPSHOT_ENTITIES_PERSISTENT_ID: {name: "persistent_id", type: "INTEGER"},
-	SNAPSHOT_ENTITIES_SNAPSHOT_ID: {name: "snapshot_id", type: "INTEGER NOT NULL"},
-	SNAPSHOT_ENTITIES_TYPE: {name: "entity_type_id", type: "INTEGER NOT NULL"},
-	SNAPSHOT_ENTITIES_STATE: {name: "state", type: "INTEGER NOT NULL"},
-	SNAPSHOT_ENTITIES_FLAG_BIT: {name: "flag_bit", type: "INTEGER"},
-	SNAPSHOT_ENTITIES_ANGLE: {name: "angle", type: "REAL"},
-	SNAPSHOT_ENTITIES_POS_X: {name: "pos_x", type: "REAL"},
-	SNAPSHOT_ENTITIES_POS_Y: {name: "pos_y", type: "REAL"},
-	SNAPSHOT_ENTITIES_TIMESTAMP: {name: "timestamp", type: "BIGINT"},
-	SNAPSHOT_ENTITIES_USER_COMMENT: {name: "user_comment", type: "TEXT"},
-	SNAPSHOT_ENTITIES_SYSTEM_COMMENT: {name: "system_comment", type: "TEXT"},
+	SNAPSHOT_ACTIVITY_ENTITIES_ID: {name: "snapshot_activity_entity_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_PERSISTENT_ID: {name: "persistent_id", type: "INTEGER"},
+	SNAPSHOT_ACTIVITY_ENTITIES_SNAPSHOT_ID: {name: "snapshot_id", type: "INTEGER NOT NULL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_TYPE: {name: "activity_type_id", type: "INTEGER NOT NULL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_STATE: {name: "state", type: "INTEGER NOT NULL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_FLAG_BIT: {name: "flag_bit", type: "INTEGER"},
+	SNAPSHOT_ACTIVITY_ENTITIES_ANGLE: {name: "angle", type: "REAL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_POS_X: {name: "pos_x", type: "REAL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_POS_Y: {name: "pos_y", type: "REAL"},
+	SNAPSHOT_ACTIVITY_ENTITIES_TIMESTAMP: {name: "timestamp", type: "BIGINT"},
+	SNAPSHOT_ACTIVITY_ENTITIES_USER_COMMENT: {name: "user_comment", type: "TEXT"},
+	SNAPSHOT_ACTIVITY_ENTITIES_SYSTEM_COMMENT: {name: "system_comment", type: "TEXT"},
 
-	INTERACTIONS_ID: {name: "interaction_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
-	INTERACTIONS_SNAPSHOT_ID: {name: "snapshot_id", type: "INTEGER"},
-	INTERACTIONS_TYPE: {name: "type", type: "INTEGER"},
+	COLLECTIONS_ID: {name: "collection_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
+	COLLECTIONS_SNAPSHOT_ID: {name: "snapshot_id", type: "INTEGER"},
+	COLLECTIONS_TYPE: {name: "type", type: "INTEGER"},
 
-	INTERACTION_ENTITIES_INTERACTION_ID: {name: "interaction_id", type: "INTEGER NOT NULL"},
-	INTERACTION_ENTITIES_ENTITY_ID: {name: "entity_id", type: "INTEGER NOT NULL"},
+	COLLECTION_TYPES_ID: {name: "collection_type_id", type: "INTEGER PRIMARY KEY"},
+	COLLECTION_TYPES_NAME: {name: "name", type: "TEXT NOT NULL"},
+
+	COLLECTION_ENTITIES_COLLECTION_ID: {name: "collection_id", type: "INTEGER NOT NULL"},
+	COLLECTION_ENTITIES_ENTITY_ID: {name: "entity_id", type: "INTEGER NOT NULL"},
 
 	SPACES_ID: {name: "space_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
 	SPACES_ALIAS: {name: "alias", type: "TEXT"},
@@ -45,23 +48,22 @@ var Column = {
 	SNAPSHOTS_START_TIMESTAMP: {name: "start_timestamp", type: "BIGINT"},
 	SNAPSHOTS_END_TIMESTAMP: {name: "end_timestamp", type: "BIGINT"},
 
-	ENTITY_FLAGS_ID: {name: "flag_id", type: "INTEGER PRIMARY KEY"},
-	ENTITY_FLAGS_DESCRIPTION: {name: "description", type: "TEXT"},
+	ACTIVITY_ENTITY_FLAGS_ID: {name: "flag_id", type: "INTEGER PRIMARY KEY"},
+	ACTIVITY_ENTITY_FLAGS_DESCRIPTION: {name: "description", type: "TEXT"},
 
-	ENTITY_TYPES_ID: {name: "entity_type_id", type: "INTEGER PRIMARY KEY"},
-	ENTITY_TYPES_NAME: {name: "name", type: "TEXT NOT NULL"},
-	ENTITY_TYPES_RADIUS: {name: "radius", type: "REAL NOT NULL"},
+	ACTIVITY_ENTITY_TYPES_ID: {name: "activity_type_id", type: "INTEGER PRIMARY KEY"},
+	ACTIVITY_ENTITY_TYPES_NAME: {name: "name", type: "TEXT NOT NULL"},
+	ACTIVITY_ENTITY_TYPES_SIZE: {name: "size", type: "REAL NOT NULL"},
+	ACTIVITY_ENTITY_TYPES_IS_DEFAULT_TYPE: {name: "is_default_type", type: "INTEGER"},
 
-	ENTITY_TYPE_STATES_TYPE_ID: {name: "entity_type_id", type: "INTEGER NOT NULL"},
-	ENTITY_TYPE_STATES_STATE_NAME: {name: "entity_state", type: "TEXT"},
-	ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE: {name: "is_default_type_state", type: "INTEGER"},
-	ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE: {name: "is_default_interact_type_state", type: "INTEGER"},
-	ENTITY_TYPE_STATES_STATE_ORDER: {name: "state_order", type: "INTEGER NOT NULL"},
-	ENTITY_TYPE_STATES_CAN_INTERACT: {name: "can_interact", type: "INTEGER NOT NULL"},
-	ENTITY_TYPE_STATES_COLOR: {name: "color", type: "INTEGER NOT NULL"},
-
-	INTERACTION_TYPES_ID: {name: "interaction_type_id", type: "INTEGER PRIMARY KEY"},
-	INTERACTION_TYPES_NAME: {name: "name", type: "TEXT NOT NULL"},
+	ACTIVITY_ENTITY_TYPE_STATES_ID: {name: "activity_entity_type_state_id", type: "INTEGER NOT NULL"},
+	ACTIVITY_ENTITY_TYPE_STATES_TYPE_ID: {name: "activity_entity_type_id", type: "INTEGER NOT NULL"},
+	ACTIVITY_ENTITY_TYPE_STATES_STATE_NAME: {name: "activity_entity_state", type: "TEXT"},
+	ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE: {name: "is_default_type_state", type: "INTEGER"},
+	ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE: {name: "is_default_interact_type_state", type: "INTEGER"},
+	ACTIVITY_ENTITY_TYPE_STATES_STATE_ORDER: {name: "state_order", type: "INTEGER NOT NULL"},
+	ACTIVITY_ENTITY_TYPE_STATES_CAN_INTERACT: {name: "can_interact", type: "INTEGER NOT NULL"},
+	ACTIVITY_ENTITY_TYPE_STATES_COLOR: {name: "color", type: "INTEGER NOT NULL"},
 	
 	LINE_STRINGS_ID: {name: "line_string_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL"},
 	LINE_STRINGS_SPACE_ID: {name: "space_id", type: "INTEGER NOT NULL"},
@@ -78,8 +80,8 @@ var Column = {
 	SNAPSHOT_TRACES_SYSTEM_COMMENT: {name: "system_comment", type: "TEXT"},
 	SNAPSHOT_TRACES_EXTENDS_TRACE_ID: {name: "extends_trace_id", type: "INTEGER"},
 
-	TRACE_VERTICES_TRACE_ID: {name: "snapshot_trace_id", type: "INTEGER NOT NULL"},
 	TRACE_VERTICES_VERTEX_ID: {name: "trace_vertex_id", type: "INTEGER PRIMARY KEY AUTOINCREMENT"},
+	TRACE_VERTICES_TRACE_ID: {name: "snapshot_trace_id", type: "INTEGER NOT NULL"},
 	TRACE_VERTICES_POS_X: {name: "pos_x", type: "REAL NOT NULL"},
 	TRACE_VERTICES_POS_Y: {name: "pos_y", type: "REAL NOT NULL"},
 	TRACE_VERTICES_TIMESTAMP: {name: "timestamp", type: "BIGINT NOT NULL"},
@@ -94,28 +96,32 @@ var Column = {
 Object.freeze(Column);
 
 var Table = {
-	SNAPSHOT_ENTITIES: { name: "snapshot_entities", columns : [
-		Column.SNAPSHOT_ENTITIES_ID,
-		Column.SNAPSHOT_ENTITIES_PERSISTENT_ID,
-		Column.SNAPSHOT_ENTITIES_SNAPSHOT_ID,
-		Column.SNAPSHOT_ENTITIES_TYPE,
-		Column.SNAPSHOT_ENTITIES_STATE,
-		Column.SNAPSHOT_ENTITIES_FLAG_BIT,
-		Column.SNAPSHOT_ENTITIES_ANGLE,
-		Column.SNAPSHOT_ENTITIES_POS_X,
-		Column.SNAPSHOT_ENTITIES_POS_Y,
-		Column.SNAPSHOT_ENTITIES_TIMESTAMP,
-		Column.SNAPSHOT_ENTITIES_USER_COMMENT,
-		Column.SNAPSHOT_ENTITIES_SYSTEM_COMMENT
+	SNAPSHOT_ACTIVITY_ENTITIES: { name: "snapshot_activity_entities", columns : [
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_ID,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_PERSISTENT_ID,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_SNAPSHOT_ID,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_TYPE,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_STATE,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_FLAG_BIT,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_ANGLE,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_POS_X,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_POS_Y,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_TIMESTAMP,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_USER_COMMENT,
+		Column.SNAPSHOT_ACTIVITY_ENTITIES_SYSTEM_COMMENT
 	]},
-	INTERACTIONS: { name: "interactions", columns: [
-		Column.INTERACTIONS_ID,
-		Column.INTERACTIONS_SNAPSHOT_ID,
-		Column.INTERACTIONS_TYPE
+	COLLECTIONS: { name: "collections", columns: [
+		Column.COLLECTIONS_ID,
+		Column.COLLECTIONS_SNAPSHOT_ID,
+		Column.COLLECTIONS_TYPE
 	]},
-	INTERACTION_ENTITIES: { name: "interaction_entities", columns: [
-		Column.INTERACTION_ENTITIES_INTERACTION_ID,
-		Column.INTERACTION_ENTITIES_ENTITY_ID
+	COLLECTION_TYPES: { name: "collection_types", columns: [
+		Column.COLLECTION_TYPES_ID,
+		Column.COLLECTION_TYPES_NAME
+	]},
+	COLLECTION_ENTITIES: { name: "collection_entities", columns: [
+		Column.COLLECTION_ENTITIES_COLLECTION_ID,
+		Column.COLLECTION_ENTITIES_ENTITY_ID
 	]},
 	SPACES: { name: "spaces", columns: [
 		Column.SPACES_ID,
@@ -143,27 +149,25 @@ var Table = {
 		Column.SNAPSHOTS_START_TIMESTAMP,
 		Column.SNAPSHOTS_END_TIMESTAMP
 	]},
-	ENTITY_FLAGS: { name: "entity_flags", columns: [
-		Column.ENTITY_FLAGS_ID,
-		Column.ENTITY_FLAGS_DESCRIPTION
+	ACTIVITY_ENTITY_FLAGS: { name: "activity_entity_flags", columns: [
+		Column.ACTIVITY_ENTITY_FLAGS_ID,
+		Column.ACTIVITY_ENTITY_FLAGS_DESCRIPTION
 	]},
-	ENTITY_TYPES: { name: "entity_types", columns: [
-		Column.ENTITY_TYPES_ID,
-		Column.ENTITY_TYPES_NAME,
-		Column.ENTITY_TYPES_RADIUS
+	ACTIVITY_ENTITY_TYPES: { name: "activity_entity_types", columns: [
+		Column.ACTIVITY_ENTITY_TYPES_ID,
+		Column.ACTIVITY_ENTITY_TYPES_NAME,
+		Column.ACTIVITY_ENTITY_TYPES_SIZE,
+		Column.ACTIVITY_ENTITY_TYPES_IS_DEFAULT_TYPE
 	]},
-	ENTITY_TYPE_STATES: { name: "entity_type_states", columns: [
-		Column.ENTITY_TYPE_STATES_TYPE_ID,
-		Column.ENTITY_TYPE_STATES_STATE_NAME,
-		Column.ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE,
-		Column.ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE,
-		Column.ENTITY_TYPE_STATES_STATE_ORDER,
-		Column.ENTITY_TYPE_STATES_CAN_INTERACT,
-		Column.ENTITY_TYPE_STATES_COLOR
-	]},
-	INTERACTION_TYPES: { name: "interaction_types", columns: [
-		Column.INTERACTION_TYPES_ID,
-		Column.INTERACTION_TYPES_NAME
+	ACTIVITY_ENTITY_TYPE_STATES: { name: "activity_entity_type_states", columns: [
+		Column.ACTIVITY_ENTITY_TYPE_STATES_ID,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_TYPE_ID,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_STATE_NAME,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_TYPE_STATE,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_IS_DEFAULT_INTERACT_TYPE_STATE,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_STATE_ORDER,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_CAN_INTERACT,
+		Column.ACTIVITY_ENTITY_TYPE_STATES_COLOR
 	]},
 	LINE_STRINGS: {name: "line_strings", columns: [
 		Column.LINE_STRINGS_ID,
@@ -183,7 +187,6 @@ var Table = {
 		Column.SNAPSHOT_TRACES_SYSTEM_COMMENT,
 		Column.SNAPSHOT_TRACES_EXTENDS_TRACE_ID
 	]},
-
 	TRACE_VERTICES: {name: "trace_vertices", columns: [
 		Column.TRACE_VERTICES_TRACE_ID,
 		Column.TRACE_VERTICES_VERTEX_ID,
@@ -192,7 +195,6 @@ var Table = {
 		Column.TRACE_VERTICES_TIMESTAMP,
 		Column.TRACE_VERTICES_STATE
 	]},
-
 	TRACE_TYPES: {name: "trace_types", columns: [
 		Column.TRACE_TYPES_ID,
 		Column.TRACE_TYPES_NAME,
