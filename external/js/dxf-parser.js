@@ -1317,6 +1317,11 @@ DxfParser.prototype._parse = function(dxfString) {
                     entity.drawingDirection = curr.value;
                     curr = scanner.next();
                     break;
+                case 101:
+                    if(curr.value == "Embedded Object") {
+                        // new 2018 madness
+                        return entity;
+                    }
 				default:
 					checkCommonEntityProperties(entity);
 					break;

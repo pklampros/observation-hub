@@ -116,6 +116,7 @@ function readDXF(fileText) {
 							if(entity.type == "TEXT" || entity.type == "MTEXT") {
 								let text = Number(entity.text);
 								if(text) {
+									console.log(text + " " + entity.position.x);
 									currSpace.predefEntities.push({
 										id: text,
 										type: 'seat',
@@ -124,7 +125,7 @@ function readDXF(fileText) {
 											y: offsetY + entity.position.y
 										}
 									});
-									let cg = new THREE.CircleGeometry(225, 32);
+									let cg = new THREE.CircleGeometry(.225, 32);
 									cg.translate(offsetX + entity.position.x, offsetY + entity.position.y, entity.position.z );
 									let circle = new THREE.Mesh(cg, seatMat);
 									scene.add(circle);
@@ -460,14 +461,14 @@ function exportData() {
 				+ ");";
 			db.run(sqlstr);
 			for(let ent of space.predefEntities) {
-				sqlstr = "INSERT INTO " + Table.PREDEFINED_ENTITIES.name + "("
-					+ Column.PREDEFINED_ENTITIES_ORIGINAL_ID.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_SPACE_ID.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_TYPE.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_STATE.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_ANGLE.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_POS_X.name
-					+ ","	+ Column.PREDEFINED_ENTITIES_POS_Y.name
+				sqlstr = "INSERT INTO " + Table.PERSISTENT_ENTITIES.name + "("
+					+ Column.PERSISTENT_ENTITIES_ORIGINAL_ID.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_SPACE_ID.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_TYPE.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_STATE.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_ANGLE.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_POS_X.name
+					+ ","	+ Column.PERSISTENT_ENTITIES_POS_Y.name
 					+ ") VALUES ("
 					+ ent.id
 					+ ","	+ spaceid
