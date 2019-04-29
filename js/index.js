@@ -125,7 +125,7 @@ function readDXF(fileText) {
 											y: offsetY + entity.position.y
 										}
 									});
-									let cg = new THREE.CircleGeometry(.225, 32);
+									let cg = new THREE.CircleGeometry(225, 32);
 									cg.translate(offsetX + entity.position.x, offsetY + entity.position.y, entity.position.z );
 									let circle = new THREE.Mesh(cg, seatMat);
 									scene.add(circle);
@@ -562,6 +562,8 @@ function getInsertTypeStateStatement(vals) {
         + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_STATE_ORDER.name
         + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_CAN_INTERACT.name
         + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_COLOR.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_IS_PLACEHOLDER_STATE.name
+        + ", " + Column.ACTIVITY_ENTITY_TYPE_STATES_IN_ROTATION.name
         + ") VALUES (" + vals + ")";
 }
 function insertKnownProperties(db) {
@@ -573,18 +575,18 @@ function insertKnownProperties(db) {
 	db.run(getInsertTypeStatement("0, 'PERSON', 0.450, 1"));
 	db.run(getInsertTypeStatement("1, 'SEAT', 0.450, 0"));
 	db.run(getInsertTypeStatement("2, 'OBJECT', 0.450, 0"));
-	db.run(getInsertTypeStateStatement("-3, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("-2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("-1, '0', 'SPECIAL', 1, 0, 0, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("-1, '0', 'EMPTY', 0, 0, 1, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("0, '0', 'EMPTY', 0, 0, 3, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("0, '1', 'SEATED', 0, 0, 0, 1, '#FF00FF00'"));
-	db.run(getInsertTypeStateStatement("0, '2', 'STANDING', 1, 1, 1, 1, '#FFFF0000'"));
-	db.run(getInsertTypeStateStatement("0, '3', 'WALKING', 0, 0, 2, 1, '#FF0000FF'"));
-	db.run(getInsertTypeStateStatement("1, '0', 'EMPTY', 0, 0, 0, 0, '#FF999999'"));
-	db.run(getInsertTypeStateStatement("1, '1', 'SEATED', 1, 1, 1, 1, '#FF00FF00'"));
-	db.run(getInsertTypeStateStatement("1, '2', 'LOOKS_OCCUPIED', 0, 0, 2, 0, '#FF00FFFF'"));
-	db.run(getInsertTypeStateStatement("2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999'"));
+	db.run(getInsertTypeStateStatement("-3, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999', 1, 1"));
+	db.run(getInsertTypeStateStatement("-2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999', 1, 1"));
+	db.run(getInsertTypeStateStatement("-1, '0', 'SPECIAL', 1, 0, 0, 0, '#FF999999', 1, 1"));
+	db.run(getInsertTypeStateStatement("-1, '0', 'EMPTY', 0, 0, 1, 0, '#FF999999', 0, 1"));
+	db.run(getInsertTypeStateStatement("0, '0', 'EMPTY', 0, 0, 3, 0, '#FF999999', 1, 1"));
+	db.run(getInsertTypeStateStatement("0, '1', 'SEATED', 0, 0, 0, 1, '#FF00FF00', 0, 1"));
+	db.run(getInsertTypeStateStatement("0, '2', 'STANDING', 1, 1, 1, 1, '#FFFF0000', 0, 1"));
+	db.run(getInsertTypeStateStatement("0, '3', 'WALKING', 0, 0, 2, 1, '#FF0000FF', 0, 1"));
+	db.run(getInsertTypeStateStatement("1, '0', 'EMPTY', 0, 0, 0, 0, '#FF999999', 1, 1"));
+	db.run(getInsertTypeStateStatement("1, '1', 'SEATED', 1, 1, 1, 1, '#FF00FF00', 0, 1"));
+	db.run(getInsertTypeStateStatement("1, '2', 'LOOKS_OCCUPIED', 0, 0, 2, 0, '#FF00FFFF', 0, 1"));
+	db.run(getInsertTypeStateStatement("2, '0', 'DEFAULT', 1, 0, 0, 0, '#FF999999', 1, 1"));
 }
 
 // ---------------------------------------
