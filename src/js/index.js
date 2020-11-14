@@ -1,7 +1,7 @@
 'use strict'
 
 var scene = new THREE.Scene();
-var camera, width, height, iWidth, iHeight, ratio;
+var renderer, camera, width, height, iWidth, iHeight, ratio;
 var minZoomFactor = 0.1;
 var zoomFactor = 200;
 var maxZoomFactor = 200000;
@@ -256,6 +256,16 @@ function loadListeners(canvas) {
 	else canvas.attachEvent("onmousewheel", MouseWheelHandler);
 }
 
+function onWindowResize(){
+	width = window.innerWidth - 15;
+	height = window.innerHeight - 30;
+	iWidth = 1.0/width;
+	iHeight = 1.0/height;
+	ratio = width*iHeight;
+	recalcView();
+    renderer.setSize( width, height );
+}
+
 document.addEventListener('DOMContentLoaded', function() {
 	document.getElementById('fileinput').addEventListener('change', readSingleFile, false);
 	
@@ -275,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		7
 	);
 	camera.position.z = 5;
-	var renderer = new THREE.WebGLRenderer();
+	renderer = new THREE.WebGLRenderer();
 	renderer.setSize(width, height);
 	renderer.setClearColor(0xFFFFFF, 1);
 	document.body.appendChild(renderer.domElement);
@@ -285,6 +295,9 @@ document.addEventListener('DOMContentLoaded', function() {
 		renderer.render(scene, camera);
 	};
 	loadListeners(renderer.domElement);
+	
+	window.addEventListener( 'resize', onWindowResize, false );
+
 	render();
 }, true);
 			
